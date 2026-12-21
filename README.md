@@ -20,11 +20,11 @@
 <!-- LATEST:START -->
 | Shipped | Project | What it is |
 |:--|:--|:--|
-| Nov 24 | [**nvidia-model**](https://github.com/wilsonwu-ai/nvidia-model) | NVIDIA (NVDA) quarterly financial model in Excel, built from NVIDIA's SEC filings. |
-| Nov 15 | [**hbs-eta-2026**](https://github.com/wilsonwu-ai/hbs-eta-2026) | Notes from the HBS ETA Conference 2026: Romney, the new SBA rules, Guild Garage and roll-ups, in plain language. |
-| Nov 9 | [**thinkstop**](https://github.com/wilsonwu-ai/thinkstop) | Stop a reasoning model's thinking loop and ask for the answer. |
-| Nov 8 | [**sundai-hack-148**](https://github.com/wilsonwu-ai/sundai-hack-148) · [live](https://wilsonwu-ai.github.io/sundai-hack-148/) | DEFY: an AI seals its guess before each of your 12 taps, then dares you to pick anything else. Sundai Hack 148. |
-| Nov 7 | [**leveraged-buyouts-explained**](https://github.com/wilsonwu-ai/leveraged-buyouts-explained) · [live](https://wilsonwu-ai.github.io/leveraged-buyouts-explained/) | Leveraged buyouts, explained: search funds and ETA in plain language. |
+| Dec 13 | [**sundai-hack-154-prompt-finder**](https://github.com/wilsonwu-ai/sundai-hack-154-prompt-finder) · [live](https://wilsonwu-ai.github.io/sundai-hack-154-prompt-finder/) | See what an AI agent would read on a page that you cannot see: hidden text, invisible characters and comments. |
+| Dec 13 | [**sundai-hack-154**](https://github.com/wilsonwu-ai/sundai-hack-154) · [live](https://wilsonwu-ai.github.io/sundai-hack-154/) | Prove you are over 18 without showing your birthdate, ID or face. A zero-knowledge demo from Sundai Hack 154. |
+| Dec 10 | [**turn-taker**](https://github.com/wilsonwu-ai/turn-taker) | Follow one voice turn through a voice agent's pipeline, and measure the hardest call in it: when has the person… |
+| Dec 10 | [**eval-error-bars**](https://github.com/wilsonwu-ai/eval-error-bars) | Put honest error bars on an eval score, and see when the textbook error bar is too narrow. |
+| Dec 10 | [**specdec-lab**](https://github.com/wilsonwu-ai/specdec-lab) | Speculative decoding on toy models you can read in one sitting: check that it keeps the big model's output exactly, and… |
 <!-- LATEST:END -->
 
 <sub>My five newest portfolio repos, pulled from the GitHub API every morning.</sub>
