@@ -44,9 +44,14 @@ ABOUT = [
 DAY_JOBS = [("Founder & CEO", "Dubbs Capital"),
             ("CRO", "Snappy"),
             ("Owner", "Union Made Apparel")]
+# Every current certification, highest first within each issuer.
 CERTS = [("Anthropic", "Claude Certified Architect, Professional"),
+         ("Anthropic", "Claude Certified Developer, Foundations"),
          ("Google Cloud", "Professional Machine Learning Engineer"),
-         ("AWS", "Solutions Architect, Professional")]
+         ("AWS", "Solutions Architect, Professional"),
+         ("AWS", "Solutions Architect, Associate"),
+         ("AWS", "Developer, Associate"),
+         ("AWS", "Cloud Practitioner")]
 
 # The `fortune` line quotes the first sentence of one of these repo descriptions,
 # a different one each day, so the quote is always my own words, verbatim.
@@ -62,7 +67,8 @@ HITS = [("🔌", "vibe-silicon"), ("🧪", "smoleval"), ("🧠", "reasoning-over
 SKIP_LATEST = {LOGIN, f"{LOGIN}.github.io", "braintree-warehouse", "cs6210-p3-prep",
                "bdr-performance-review", "bdr-probation-review", "sts-website",
                "fieldstock-airsoft-wholesale", "social-onboarding", "social-onboarding-dashboard",
-               "basenotes", "websites", "counter-demo", "matchmaker", "grillme", "taobao-finds-oct-2026"}
+               "basenotes", "websites", "counter-demo", "matchmaker", "grillme", "taobao-finds-oct-2026",
+               "cs6210-p4-prep", "lotus-court", "wilsons-arcade"}
 LATEST_N = 5
 
 RAMP = " .:;c" + "lisunow" + "XdKDRWMN"  # must match scripts/ascii_portrait.py
@@ -193,6 +199,16 @@ def kv(key: str, value: str, value_cls: str = "v") -> list[Seg]:
     return [(key, "k"), (": ", "m"), (dots, "d"), (" ", "v"), (value, value_cls)]
 
 
+def fit(key: str, wordings: list[str], value_cls: str = "s") -> list[Seg]:
+    """The first wording that fits on one card line. Stats lines grow with the data, so a
+    bigger number switches to a shorter wording instead of stopping the daily build."""
+    for value in wordings:
+        segs = kv(key, value, value_cls)
+        if sum(len(t) for t, _ in segs) <= MAX_COLS:
+            return segs
+    return kv(key, wordings[-1], value_cls)  # none fits: text_el stops the build and names the line
+
+
 def section(title: str) -> list[Seg]:
     head = f"- {title} "
     return [("- ", "m"), (title, "h"), (" " + "-" * (MAX_COLS - len(head) - 1), "m")]
@@ -203,8 +219,12 @@ def panel_lines(user: dict, repos: list[dict]) -> list[tuple[str, object]]:
     created = dt.date.fromisoformat(user["createdAt"][:10])
     langs = Counter(r["primaryLanguage"]["name"] for r in repos if r.get("primaryLanguage"))
     short = {"JavaScript": "JS", "TypeScript": "TS", "Jupyter Notebook": "Jupyter"}
-    top = " · ".join(f"{short.get(name, name)} {n}" for name, n in langs.most_common(3))
+    ranked = [f"{short.get(name, name)} {n}" for name, n in langs.most_common(3)]
+    top = " · ".join(ranked)
     contrib = user["contributionsCollection"]
+    n_own, n_public = len(repos), user["publicRepos"]["totalCount"]
+    n_contrib = user["repositoriesContributedTo"]["totalCount"]
+    year, commits = contrib["contributionCalendar"]["totalContributions"], contrib["totalCommitContributions"]
     quote, source = fortune(repos)
 
     out: list[tuple[str, object]] = [
@@ -219,11 +239,12 @@ def panel_lines(user: dict, repos: list[dict]) -> list[tuple[str, object]]:
     out += [("line", kv(k, v)) for k, v in CERTS]
     out += [("gap", None), ("line", section("GitHub Stats"))]
     out += [
-        ("line", kv("Repos", f"{len(repos)} original · {user['publicRepos']['totalCount']} public · "
-                             f"{user['repositoriesContributedTo']['totalCount']} contributed", "s")),
-        ("line", kv("Contributions", f"{contrib['contributionCalendar']['totalContributions']:,} in the last year"
-                                     f" · {contrib['totalCommitContributions']:,} commits", "s")),
-        ("line", kv("Top languages", f"{top} (by repo)", "s")),
+        ("line", fit("Repos", [f"{n_own} original · {n_public} public · {n_contrib} contributed",
+                               f"{n_own} own · {n_public} public · {n_contrib} contributed",
+                               f"{n_own} original · {n_public} public"])),
+        ("line", fit("Contributions", [f"{year:,} in the last year · {commits:,} commits",
+                                       f"{year:,} in the last year"])),
+        ("line", fit("Top languages", [f"{top} (by repo)", top, " · ".join(ranked[:2])])),
         ("gap", None), ("swatches", None), ("gap", None),
         ("line", [("wilson@wu-ai", "u"), (" ~ ", "o"), ("% ", "m"), ("fortune", "v")]),
     ]
