@@ -20,11 +20,11 @@
 <!-- LATEST:START -->
 | Shipped | Project | What it is |
 |:--|:--|:--|
+| Dec 27 | [**sundai-hack-156**](https://github.com/wilsonwu-ai/sundai-hack-156) · [live](https://wilsonwu-ai.github.io/sundai-hack-156/) | Can 100 copies of one AI split 100 jobs without talking? A coordination test you can run on your own model. |
 | Dec 24 | [**muse-gallery**](https://github.com/wilsonwu-ai/muse-gallery) · [live](https://wilsonwu-ai.github.io/muse-gallery/) | Bilingual gallery of 132 Muse prompts, a gym vlog comparison and a Face Motion workflow exporter. |
 | Dec 23 | [**afterform**](https://github.com/wilsonwu-ai/afterform) · [live](https://wilsonwu-ai.github.io/afterform/) | A browser-based 3D stylist. Fit an avatar from a portrait, try seven garment cuts across 528 poses, compare fabrics and… |
 | Dec 23 | [**transit-live**](https://github.com/wilsonwu-ai/transit-live) · [live](https://wilsonwu-ai.github.io/transit-live/) | Trackside / Follow New York and Toronto transit in 3D with arrivals, service alerts and rider reports. |
 | Dec 13 | [**sundai-hack-154-prompt-finder**](https://github.com/wilsonwu-ai/sundai-hack-154-prompt-finder) · [live](https://wilsonwu-ai.github.io/sundai-hack-154-prompt-finder/) | See what an AI agent would read on a page that you cannot see: hidden text, invisible characters and comments. |
-| Dec 13 | [**sundai-hack-154**](https://github.com/wilsonwu-ai/sundai-hack-154) · [live](https://wilsonwu-ai.github.io/sundai-hack-154/) | Prove you are over 18 without showing your birthdate, ID or face. A zero-knowledge demo from Sundai Hack 154. |
 <!-- LATEST:END -->
 
 <sub>My five newest portfolio repos, pulled from the GitHub API every morning.</sub>
